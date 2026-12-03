@@ -3929,5 +3929,27 @@ function phFile(f){return '<a href="#" class="phFl" data-id="'+esc(f.id)+'" data
   setTimeout(verif,1500);
 })();
 </script>
+<button id="installBtn" style="display:none; position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:#FFD700; color:#000; border:none; padding:14px 22px; border-radius:30px; font-weight:bold; font-size:16px; z-index:9999;">
+  ⬇️ Télécharger l'application
+</button>
+<script>
+let deferredPrompt;
+const installBtn = document.getElementById('installBtn');
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  installBtn.style.display = 'block';
+});
+installBtn.addEventListener('click', async () => {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    const { outcome } = await deferredPrompt.userChoice;
+    if (outcome === 'accepted') installBtn.style.display = 'none';
+    deferredPrompt = null;
+  } else {
+    alert("Sur Android : 3 points ... > Ajouter à l'écran d'accueil\nSur iPhone : Partager > Sur l'écran d'accueil");
+  }
+});
+</script>
 </body>
 </html>
