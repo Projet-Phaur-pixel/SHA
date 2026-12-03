@@ -1,0 +1,16 @@
+COMPILER L'APK AVEC GITHUB (depuis un telephone Android)
+
+1) Creer un compte sur github.com, puis un NOUVEAU DEPOT en PRIVE
+   (Private) : index.html contient ta cle API et l'URL de ta base.
+2) Dans le depot : Add file > Upload files, envoyer ces 4 fichiers :
+   index.html, package.json, capacitor.config.json, ajouter-permissions.js
+3) Add file > Create new file. Dans le nom, taper exactement :
+   .github/workflows/build-apk.yml
+   Coller le contenu du fichier build-apk.yml, puis Commit changes.
+4) Onglet Actions > "Construire APK" > Run workflow.
+   Attendre 5 a 10 minutes (pastille verte = termine).
+5) Ouvrir l'execution terminee, section Artifacts : telecharger "phaur-apk"
+   (zip), l'extraire, installer app-debug.apk.
+   Desinstaller l'ancienne version avant.
+Pour mettre a jour : remplacer index.html dans le depot, la compilation
+repart toute seule.

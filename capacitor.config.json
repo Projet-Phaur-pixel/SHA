@@ -1,0 +1,6 @@
+{
+  "appId": "com.sha.phaur",
+  "appName": "Phaur",
+  "webDir": "www",
+  "server": { "androidScheme": "https" }
+}

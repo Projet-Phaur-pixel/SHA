@@ -1,0 +1,10 @@
+{
+  "name": "phaur",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "preparer": "npm install @capacitor/core @capacitor/cli @capacitor/android && npx cap add android && node ajouter-permissions.js && npx cap sync",
+    "maj": "node ajouter-permissions.js && npx cap sync",
+    "ouvrir": "npx cap open android"
+  }
+}
